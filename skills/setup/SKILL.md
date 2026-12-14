@@ -123,7 +123,7 @@ jq -r '.statusLine.command // empty' ~/.claude/settings.json 2>/dev/null
 
 PASS if:
 - `jq` is installed
-- The statusLine has `"type": "command"`, `"command": "bash ~/.claude/ultra/statusline.sh"`, and `"refreshInterval": 1`
+- The statusLine has `"type": "command"`, `"command": "bash ~/.claude/ultra/statusline.sh"`, and `"refreshInterval": 10`
 
 ### 3.7 Session Hooks + Limit Sentinel
 
@@ -450,21 +450,21 @@ ln -sf "${CLAUDE_PLUGIN_ROOT}/scripts/limit-sentinel.sh" ~/.claude/ultra/limit-s
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/ultra/statusline.sh",
-    "refreshInterval": 1
+    "refreshInterval": 10
   }
 }
 ```
 
-The `refreshInterval: 1` re-runs the script every second, enabling the live cache countdown timer.
+The `refreshInterval: 10` keeps the cache countdown live. Do not lower it: every open session, including idle ones, runs the script on each tick.
 
 Use `jq` to merge into existing settings without overwriting other keys:
 
 ```bash
 settings_file="$HOME/.claude/settings.json"
 if [ -f "$settings_file" ]; then
-  jq '.statusLine = {"type": "command", "command": "bash ~/.claude/ultra/statusline.sh", "refreshInterval": 1}' "$settings_file" > "${settings_file}.tmp" && mv "${settings_file}.tmp" "$settings_file"
+  jq '.statusLine = {"type": "command", "command": "bash ~/.claude/ultra/statusline.sh", "refreshInterval": 10}' "$settings_file" > "${settings_file}.tmp" && mv "${settings_file}.tmp" "$settings_file"
 else
-  echo '{"statusLine":{"type":"command","command":"bash ~/.claude/ultra/statusline.sh","refreshInterval":1}}' > "$settings_file"
+  echo '{"statusLine":{"type":"command","command":"bash ~/.claude/ultra/statusline.sh","refreshInterval":10}}' > "$settings_file"
 fi
 ```
 

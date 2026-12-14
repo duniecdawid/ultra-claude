@@ -1,5 +1,12 @@
 [
   {
+    "seq": 254,
+    "version": "2026.12.14-1",
+    "date": "2026-12-14",
+    "summary": "statusline: cut CPU use. /uc:setup now configures refreshInterval 10 instead of 1, and statusline.sh parses its input with a single jq call and bash builtins (~41 ms to ~4 ms CPU per run). With ~70 open sessions the old setup spawned ~4,400 processes per second",
+    "migration": null
+  },
+  {
     "seq": 253,
     "version": "2026.10.10-3",
     "date": "2026-10-10",
