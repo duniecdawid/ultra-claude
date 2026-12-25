@@ -74,6 +74,9 @@ now_epoch() { date +%s; }
 #   map: <account-slug> = <profile-dir | default>
 #   notify: <shell command; message passed as $1>
 #   standalone-wake: on|off
+# The default profile keeps its login in ~/.claude.json, next to its folder and not in it; a
+# ~/.claude/.claude.json is a leftover that may name an account long gone.
+profile_json() { case "$1" in "$HOME/.claude/") echo "$HOME/.claude.json";; *) echo "${1%/}/.claude.json";; esac; }
 mc_get_profile() { # account -> profile dir ("" if unmapped, "default" for the default profile)
   local acct="$1" line=""
   if [ -f "$MC_FILE" ]; then
@@ -83,8 +86,8 @@ mc_get_profile() { # account -> profile dir ("" if unmapped, "default" for the d
   # Runtime-detection fallback: scan profile dirs' .claude.json for the account email.
   local lib="$HOME/.claude/ultra/lib.sh" d email slug
   for d in "$HOME/.claude-profiles"/*/ "$HOME/.claude/"; do
-    [ -f "$d/.claude.json" ] || continue
-    email=$(jq -r '.oauthAccount.emailAddress // empty' "$d/.claude.json" 2>/dev/null)
+    [ -f "$(profile_json "$d")" ] || continue
+    email=$(jq -r '.oauthAccount.emailAddress // empty' "$(profile_json "$d")" 2>/dev/null)
     [ -n "$email" ] && [ -f "$lib" ] || continue
     slug=$( (source "$lib" 2>/dev/null && slugifyEmail "$email") 2>/dev/null )
     if [ "$slug" = "$acct" ]; then
@@ -101,8 +104,8 @@ mc_list_accounts() { # every account the sentinel can pre-open for (map ∪ runt
     local lib="$HOME/.claude/ultra/lib.sh" d email
     if [ -f "$lib" ]; then
       for d in "$HOME/.claude-profiles"/*/ "$HOME/.claude/"; do
-        [ -f "$d/.claude.json" ] || continue
-        email=$(jq -r '.oauthAccount.emailAddress // empty' "$d/.claude.json" 2>/dev/null)
+        [ -f "$(profile_json "$d")" ] || continue
+        email=$(jq -r '.oauthAccount.emailAddress // empty' "$(profile_json "$d")" 2>/dev/null)
         [ -n "$email" ] || continue
         ( source "$lib" 2>/dev/null && slugifyEmail "$email" ) 2>/dev/null
       done

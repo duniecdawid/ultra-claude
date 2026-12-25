@@ -1,5 +1,12 @@
 [
   {
+    "seq": 256,
+    "version": "2026.12.25-2",
+    "date": "2026-12-25",
+    "summary": "limit-sentinel: read the default profile's account from ~/.claude.json, where Claude Code keeps it, not from a leftover ~/.claude/.claude.json. A stale one made the heartbeat fire twice for the same login",
+    "migration": null
+  },
+  {
     "seq": 255,
     "version": "2026.12.25-1",
     "date": "2026-12-25",

@@ -101,7 +101,8 @@ sed -i '/standalone-wake/d' "$UC_SENTINEL_MC"
 mkdir -p "$HOME/.claude-profiles/testprof"
 echo '{"oauthAccount":{"emailAddress":"Map.Me@Example.co"}}' > "$HOME/.claude-profiles/testprof/.claude.json"
 ck "mc fallback via profile scan" '[ "$(mc_get_profile map-me-at-example-co)" = "$HOME/.claude-profiles/testprof" ]'
-echo '{"oauthAccount":{"emailAddress":"root@example.co"}}' > "$HOME/.claude/.claude.json"
+echo '{"oauthAccount":{"emailAddress":"root@example.co"}}' > "$HOME/.claude.json"
+echo '{"oauthAccount":{"emailAddress":"stale@example.co"}}' > "$HOME/.claude/.claude.json"   # a leftover, never read
 ck "mc fallback default profile" '[ "$(mc_get_profile root-at-example-co)" = "default" ]'
 
 # ---------------------------------------------------------------- 2. spool consume + plan trace
