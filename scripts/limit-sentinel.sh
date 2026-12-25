@@ -259,14 +259,17 @@ wake_standalone() { # account window -> count woken
 
 # Window pre-open: one tiny headless prompt, which starts a 5h window if none is open and is a
 # no-op inside one that already is. Cheap enough (a haiku "ok") to fire on a blind cadence.
+# The flags keep tools, MCP servers, plugins, skills, hooks and CLAUDE.md out of it: ~600 input
+# tokens instead of ~33,000. The transcript is kept, so the runs stay visible to usage tools.
+PREOPEN_FLAGS=(--model haiku --tools "" --strict-mcp-config --setting-sources "" --system-prompt "Reply with: ok")
 do_preopen() { # account
   local acct="$1" profile
   profile=$(mc_get_profile "$acct")
   [ -z "$profile" ] && { log "preopen skip $acct: unmapped"; return 1; }
   if [ "$profile" = "default" ]; then
-    (env -u CLAUDE_CONFIG_DIR timeout 120 "$CLAUDE_BIN" -p "ok" --model haiku >/dev/null 2>&1 &) 200>&-
+    (env -u CLAUDE_CONFIG_DIR timeout 120 "$CLAUDE_BIN" -p "ok" "${PREOPEN_FLAGS[@]}" >/dev/null 2>&1 &) 200>&-
   else
-    (CLAUDE_CONFIG_DIR="$profile" timeout 120 "$CLAUDE_BIN" -p "ok" --model haiku >/dev/null 2>&1 &) 200>&-
+    (CLAUDE_CONFIG_DIR="$profile" timeout 120 "$CLAUDE_BIN" -p "ok" "${PREOPEN_FLAGS[@]}" >/dev/null 2>&1 &) 200>&-
   fi
   log "preopen $acct via profile=$profile"
   return 0

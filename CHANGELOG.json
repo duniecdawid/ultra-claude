@@ -1,5 +1,12 @@
 [
   {
+    "seq": 255,
+    "version": "2026.12.25-1",
+    "date": "2026-12-25",
+    "summary": "limit-sentinel: the window heartbeat loads no tools, MCP servers, plugins, skills, hooks or CLAUDE.md, ~600 input tokens per fire instead of ~33,000. Restart a running sentinel to pick it up: `bash ~/.claude/ultra/limit-sentinel.sh stop && bash ~/.claude/ultra/limit-sentinel.sh ensure`",
+    "migration": null
+  },
+  {
     "seq": 254,
     "version": "2026.12.14-1",
     "date": "2026-12-14",

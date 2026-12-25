@@ -77,7 +77,7 @@ UC_PREOPEN_INTERVAL=1 bash ~/.claude/ultra/limit-sentinel.sh tick
 grep preopen ~/.claude/ultra/sentinel/sentinel.log | tail -2
 ```
 
-Expect exactly one `claude -p "ok" --model haiku` under the account's profile, and a
+Expect exactly one `claude -p "ok" --model haiku …` (tools, MCP and settings switched off) under the account's profile, and a
 `last_preopen` stamp that suppresses the next fire until `PREOPEN_INTERVAL` (default 1800s) has
 elapsed. Accounts that neither appear in `map:` in
 `~/.claude/skills/machine-context/limit-sentinel.md` nor resolve by profile scan are skipped
