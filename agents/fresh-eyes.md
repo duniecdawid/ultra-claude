@@ -12,6 +12,7 @@ tools:
   - WebFetch
   - mcp__Ref__ref_search_documentation
   - mcp__Ref__ref_read_url
+  - Skill
   - SendMessage
 disallowedTools:
   - Edit

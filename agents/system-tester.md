@@ -7,6 +7,7 @@ tools:
   - Glob
   - Grep
   - Bash
+  - Skill
   - SendMessage
 disallowedTools:
   - Write

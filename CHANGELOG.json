@@ -1,5 +1,12 @@
 [
   {
+    "seq": 257,
+    "version": "2026.12.26-1",
+    "date": "2026-12-26",
+    "summary": "agents: every agent can use the Skill tool. Projects' CLAUDE.md tells each session to load /uc:docs-manager first, which failed with \"No such tool available: Skill\" in all agents except the Task Executor",
+    "migration": null
+  },
+  {
     "seq": 256,
     "version": "2026.12.25-2",
     "date": "2026-12-25",

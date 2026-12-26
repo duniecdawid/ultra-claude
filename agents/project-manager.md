@@ -9,6 +9,7 @@ tools:
   - Grep
   - Bash
   - Monitor
+  - Skill
   - SendMessage
 ---
 

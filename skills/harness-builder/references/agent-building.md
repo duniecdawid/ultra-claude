@@ -18,7 +18,7 @@ Scope: knowledge specific to building subagents (`agents/*.md`). Description bud
 
 - `tools:` is a hard allowlist; grant the minimum. Read-only agents get `Read, Grep, Glob` (+ `Bash` only if they must run read-only commands).
 - **Always include `SendMessage` in any agent that may need to reply or report mid-run.** [MEASURED, this environment] An agent without it can be messaged but can never answer — it silently never receives the sibling roster either. Adding it grants no file/shell/network reach, so a read-only agent stays read-only. Omit it only for a fire-and-forget agent whose completion notification is its entire return path.
-- An agent that must invoke an installed skill needs `Skill` in its tools.
+- Every agent needs `Skill` in its tools: the CLAUDE.md of projects using Ultra Claude tells each session to load `/uc:docs-manager` first, and without the grant that call fails with `No such tool available: Skill`.
 
 ## Addressing (agent teams)
 
